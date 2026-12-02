@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>公共空间“随手拍”举报反馈</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Microsoft YaHei", "Noto Sans SC", sans-serif;
+      background: #F4F7F6;
+      color: #1A1A1A;
+      min-height: 100vh;
+    }
+    header {
+      background: linear-gradient(135deg, #00796B, #004D40);
+      color: #fff;
+      padding: 20px 16px;
+      text-align: center;
+    }
+    header h1 { font-size: 20px; margin-bottom: 4px; }
+    header p { font-size: 12px; opacity: 0.9; }
+    main { max-width: 460px; margin: 14px auto; padding: 0 14px 28px; }
+    .card {
+      background: #fff;
+      border-radius: 14px;
+      padding: 18px;
+      box-shadow: 0 4px 14px rgba(0,0,0,0.06);
+    }
+    label { display: block; font-size: 13px; font-weight: 700; margin: 12px 0 6px; color: #333; }
+    input, select, textarea {
+      width: 100%;
+      padding: 10px 12px;
+      border: 1px solid #CFD8DC;
+      border-radius: 8px;
+      font-size: 14px;
+      font-family: inherit;
+    }
+    textarea { min-height: 80px; resize: vertical; }
+    button {
+      width: 100%;
+      margin-top: 16px;
+      border: none;
+      border-radius: 10px;
+      background: #00796B;
+      color: #fff;
+      font-size: 16px;
+      font-weight: 700;
+      padding: 14px;
+      cursor: pointer;
+    }
+    .ok-msg {
+      display: none;
+      margin-top: 14px;
+      padding: 12px;
+      border-radius: 8px;
+      background: #E8F5E9;
+      color: #1B5E20;
+      font-size: 14px;
+      font-weight: 600;
+      text-align: center;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>公共空间“随手拍”举报反馈</h1>
+    <p>拍照上传 → 核查建档 → 分级处置 → 结果回音</p>
+  </header>
+  <main>
+    <form class="card" id="reportForm">
+      <label>发现点位</label>
+      <input type="text" value="校园消防通道口" required />
+      <label>车辆类型</label>
+      <select>
+        <option>普通自行车</option>
+        <option>电动自行车</option>
+        <option>共享单车残骸 / 其他</option>
+      </select>
+      <label>异常特征描述</label>
+      <textarea placeholder="如：轮胎干瘪、链条锈蚀、长期占压消防通道">轮胎干瘪、长期积灰，占用黄色消防通道</textarea>
+      <button type="submit">提交线索并建档</button>
+      <div class="ok-msg" id="okMsg">✓ 线索已提交！工作人员将在 24 小时内核查建档并回音。</div>
+    </form>
+  </main>
+  <script>
+    document.getElementById("reportForm").addEventListener("submit", (e) => {
+      e.preventDefault();
+      document.getElementById("okMsg").style.display = "block";
+    });
+  </script>
+</body>
+</html>
